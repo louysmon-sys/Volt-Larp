@@ -1,0 +1,73 @@
+ENVOIE CHAQUE BLOC SEPAREMENT (un bloc = un message, touche Entree entre chaque).
+
+-----------------------------------------------------------------
+BLOC 1/3
+-----------------------------------------------------------------
+🎮 VOLT-Larp — launcher optimisé pour GTA VI (fichiers Xbox)
+
+Un lanceur perso qui pilote le moteur larp.exe (build Gimzzy) déjà dans ton dossier de jeu. Il ne remplace pas le jeu, il optimise tout autour :
+• détecte ton PC et choisit le bon profil automatiquement
+• applique 44 réglages : DLSS, Reflex, frame gen 2x, ombres RT, eau, reflets, textures, son
+• partage le cache de shaders et les sauvegardes avec Gimzzy-Larp (rien à recompiler, progression gardée)
+• sauvegarde settings.ini avant chaque modif, et restore.cmd pour revenir en arrière
+• doctor.cmd = diagnostic intégré
+
+Résultat réel : 35 fps rendus → 71 fps affichés sur RTX 5060 Ti 16 Go.
+
+-----------------------------------------------------------------
+BLOC 2/3
+-----------------------------------------------------------------
+✅ Prérequis + installation
+• Windows 10/11 x64 + carte NVIDIA avec driver récent (DLSS/Reflex requis)
+• Les fichiers du jeu + le build Gimzzy-Larp (bin\larp.exe)
+• Lance play.cmd de Gimzzy-Larp UNE FOIS (ça crée le dossier data et le cache)
+• SSD conseillé : ~5 Go de cache de shaders
+• Testé sur : 16 Go VRAM, 32 Go RAM, 6 cœurs / 12 threads
+
+Installe : mets VOLT-Larp\ à côté de Gimzzy-Larp\ dans le dossier du jeu → double-clic sur doctor.cmd (doit dire STATUS: OK) → double-clic sur start.cmd → choisis profil / résolution / console.
+
+En jeu : F9 = panneau perf, F10 = réglages, F2 = souris.
+
+-----------------------------------------------------------------
+BLOC 3/3
+-----------------------------------------------------------------
+⚙️ Réglages les plus rapides (RTX 5060 Ti / Ryzen 5 7500F)
+Profil Performance + 1920×1080 + Series S + frame gen 2x → 35 rendus / 71 affichés, VRAM 9 / 14,9 Go.
+
+Profils : Performance (DLSS Performance + 2x, 40+ ✅) | Balanced (DLSS Balanced + 2x) | Quality (DLSS Quality, peut tomber sous 40 ⚠️).
+
+Crash « device removed » code -2147483645 en Series X ? Passe en Series S. Les à-coups du début viennent de la compilation des shaders : laisse tourner 10 min.
+
+Fichiers : config\launcher.ini (preset, résolution, fps_cap, audio, textures), config\presets.ini, backup\ et logs\.
+
+-----------------------------------------------------------------
+REPONSES AUX QUESTIONS DU SERVEUR
+-----------------------------------------------------------------
+Q: « La marche po le jeux »
+R:
+Check rapide :
+1. doctor.cmd doit afficher STATUS: OK. Sinon VOLT-Larp est mal placé : il doit être à côté de Gimzzy-Larp, dans le dossier du jeu.
+2. Lance play.cmd de Gimzzy-Larp une fois : ça crée settings.ini dans %APPDATA%\GimzzyLarp.
+3. Regarde logs\game.log, c'est là qu'est la vraie erreur.
+4. Si ça plante avec « device removed » ou le code -2147483645, choisis Series S au lieu de Series X.
+Dis-moi ce que dit doctor.cmd et je t'aide.
+
+Q: « Comment on sauvegarde avec larp, j'crois que je peux pas sauvegarder »
+R:
+Les sauvegardes sont automatiques, pas de touche spéciale. Elles sont dans :
+%APPDATA%\GimzzyLarp\data\7952987A\saves
+VOLT-Larp utilise exactement ce dossier, donc tes saves sont gardées d'une partie à l'autre et même si tu changes de launcher. Ne supprime pas le dossier data quand tu mets à jour. restore.cmd ne touche qu'aux réglages, jamais aux saves.
+
+Q: « T'as le lien ? J'ai 2 liens différents »
+R:
+Il y a 3 dossiers distincts :
+• GTA6.Xbox...CYBERLEEK = le jeu
+• Gimzzy-Larp = le moteur (larp.exe)
+• VOLT-Larp = mon launcher, à mettre DANS le dossier du jeu à côté de Gimzzy-Larp
+C'est le dossier VOLT-Larp qu'il te faut. Si t'as 2 liens, c'est sûrement le jeu + le launcher.
+
+Q: « C'est quoi le nom ? »
+R: Volt-larp 😎
+
+Q: « Comment on lance larp ? »
+R: Double-clic sur start.cmd dans le dossier VOLT-Larp, puis choisis le profil et la résolution dans le menu.
